@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>プロ1・DAP 2月実績報告 図解</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Noto Sans JP', sans-serif; }
+
+    .priority-high   { border-left: 4px solid #ef4444; background: #fef2f2; }
+    .priority-medium { border-left: 4px solid #f59e0b; background: #fffbeb; }
+    .priority-low    { border-left: 4px solid #3b82f6; background: #eff6ff; }
+    .priority-cause  { border-left: 4px solid #9333ea; background: #faf5ff; }
+
+    details > summary { cursor: pointer; user-select: none; list-style: none; }
+    details > summary::-webkit-details-marker { display: none; }
+    details[open] .chevron { transform: rotate(180deg); }
+    .chevron { transition: transform 0.2s; display: inline-block; }
+
+    .connector {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: #6b7280;
+      font-size: 0.8rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .badge-success    { background: #d1fae5; color: #065f46; font-size: 0.7rem; font-weight: 700; padding: 0.2rem 0.6rem; border-radius: 9999px; }
+    .badge-inprogress { background: #dbeafe; color: #1e40af; font-size: 0.7rem; font-weight: 700; padding: 0.2rem 0.6rem; border-radius: 9999px; }
+    .badge-causal     { background: #ede9fe; color: #5b21b6; font-size: 0.7rem; font-weight: 700; padding: 0.2rem 0.6rem; border-radius: 9999px; }
+  </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+
+  <!-- ⚠ コンプライアンス警告バナー（最優先） -->
+  <div class="bg-red-700 text-white px-4 py-3">
+    <div class="max-w-4xl mx-auto flex items-start gap-3">
+      <i data-lucide="shield-alert" class="w-5 h-5 flex-shrink-0 mt-0.5"></i>
+      <div>
+        <span class="font-bold">【要確認：コンプライアンスリスク】</span>
+        Q社A氏のプロ1アカウントを借用して全社データを閲覧している件 ─ 「あまりオフィシャルには言えない」と発言あり。契約違反・情報漏洩リスクの有無を別途法務・コンプラ確認必須。
+      </div>
+    </div>
+  </div>
+
+  <!-- ヘッダー -->
+  <header class="bg-gray-800 text-white py-6 px-4">
+    <div class="max-w-4xl mx-auto">
+      <div class="flex items-center gap-2 mb-2">
+        <i data-lucide="mic" class="w-4 h-4 text-gray-400"></i>
+        <span class="text-xs text-gray-400">会議図解 / サンプル</span>
+      </div>
+      <h1 class="text-2xl md:text-3xl font-bold">プロ1・DAP TK社プロジェクト 2月実績報告</h1>
+      <p class="text-sm text-gray-300 mt-1">
+        <span class="font-medium text-gray-200">プロ1</span>＝TK社向けドラレコ取付手配システム　／　<span class="font-medium text-gray-200">DAP</span>＝作業員登録・派遣マッチングサービス
+      </p>
+      <div class="flex flex-wrap gap-4 mt-3 text-sm text-gray-300">
+        <span class="flex items-center gap-1">
+          <i data-lucide="calendar" class="w-4 h-4"></i>
+          2月実績（報告月：推定3月）
+        </span>
+        <span class="flex items-center gap-1">
+          <i data-lucide="users" class="w-4 h-4"></i>
+          M氏（発表）・T部長・参加者
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-4xl mx-auto px-4 py-8 space-y-8">
+
+    <!-- 登場人物 -->
+    <section class="bg-white rounded-xl shadow-sm border border-gray-200 p-5">
+      <div class="flex items-center gap-2 mb-3">
+        <i data-lucide="users" class="w-4 h-4 text-gray-500"></i>
+        <h2 class="text-sm font-bold text-gray-600">登場人物・関係者</h2>
+      </div>
+      <div class="grid grid-cols-2 md:grid-cols-3 gap-2 text-xs">
+        <div class="bg-gray-50 rounded-lg p-2">
+          <div class="font-bold text-gray-700">M氏</div>
+          <div class="text-gray-500">発表者。プロ1・DAPの現場オペレーション責任者</div>
+        </div>
+        <div class="bg-gray-50 rounded-lg p-2">
+          <div class="font-bold text-gray-700">T部長</div>
+          <div class="text-gray-500">上長。派遣採用の承認者</div>
+        </div>
+        <div class="bg-gray-50 rounded-lg p-2">
+          <div class="font-bold text-gray-700">Nさん</div>
+          <div class="text-gray-500">社内スタッフ。今後エリア差配を担当予定</div>
+        </div>
+        <div class="bg-gray-50 rounded-lg p-2">
+          <div class="font-bold text-gray-700">AT様</div>
+          <div class="text-gray-500">外部パートナー。主要作業員リソース先。東北・中部エリアを担当</div>
+        </div>
+        <div class="bg-gray-50 rounded-lg p-2">
+          <div class="font-bold text-gray-700">Y様（Q社）</div>
+          <div class="text-gray-500">TK社プロジェクトの元請け。手配件数の分析・情報共有をしてくれている</div>
+        </div>
+        <div class="bg-gray-50 rounded-lg p-2">
+          <div class="font-bold text-gray-700">A氏（Q社）</div>
+          <div class="text-gray-500">Q社の弊社担当。アカウント貸与している人物（←要確認）</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 全体サマリー -->
+    <section class="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+      <div class="flex items-center gap-3 mb-4">
+        <div class="w-10 h-10 bg-gray-100 rounded-lg flex items-center justify-center">
+          <i data-lucide="layout-dashboard" class="w-5 h-5 text-gray-600"></i>
+        </div>
+        <h2 class="text-lg font-bold text-gray-800">今日の会議まとめ</h2>
+      </div>
+      <p class="text-gray-700 leading-relaxed">
+        2月のプロ1・DAP事業が<strong>初の黒字化を達成（利益119万円）</strong>。一方でプロ1全体の手配依頼件数が想定を大幅に下回ることが判明。根本原因はQ社コールセンターのキャパ不足で、弊社が直接解決できない外部要因。<br>
+        社内では<strong>M氏の残業過多・属人化が喫緊の課題</strong>であり、本日から派遣4名採用・エリア別差配体制への移行で対処する。
+      </p>
+
+      <!-- 成果ハイライト -->
+      <div class="mt-4 p-4 bg-emerald-50 border border-emerald-200 rounded-lg">
+        <div class="flex items-center gap-2 mb-2">
+          <i data-lucide="trending-up" class="w-4 h-4 text-emerald-600"></i>
+          <span class="text-sm font-bold text-emerald-700">2月の成果ハイライト</span>
+        </div>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-3 text-center text-sm">
+          <div class="bg-white rounded-lg p-2">
+            <div class="font-bold text-gray-800">63.9%</div>
+            <div class="text-xs text-gray-500">プロ1利用率<br>（全手配2,834件中）</div>
+          </div>
+          <div class="bg-white rounded-lg p-2">
+            <div class="font-bold text-gray-800">121時間</div>
+            <div class="text-xs text-gray-500">人件費削減分<br>（×1,800円＝21.7万円）</div>
+          </div>
+          <div class="bg-white rounded-lg p-2">
+            <div class="font-bold text-emerald-700">119万円</div>
+            <div class="text-xs text-gray-500">利益（初黒字）<br>投資コスト差引後</div>
+          </div>
+          <div class="bg-white rounded-lg p-2">
+            <div class="font-bold text-gray-800">114名</div>
+            <div class="text-xs text-gray-500">DAP新規作業員<br>登録（2月）</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 最優先アクション -->
+      <div class="mt-4 p-4 bg-purple-50 border border-purple-200 rounded-lg">
+        <div class="flex items-center gap-2 mb-2">
+          <i data-lucide="zap" class="w-4 h-4 text-purple-600"></i>
+          <span class="text-sm font-bold text-purple-700">今日やること（最優先）</span>
+        </div>
+        <div class="text-sm text-gray-700 space-y-1">
+          <div class="flex items-center gap-2">
+            <i data-lucide="arrow-right" class="w-3 h-3 text-purple-400 flex-shrink-0"></i>
+            <span><strong>M氏：</strong>本日中に派遣2名の業務指示書を作成・共有</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <i data-lucide="arrow-right" class="w-3 h-3 text-purple-400 flex-shrink-0"></i>
+            <span><strong>T部長（要確認）：</strong>残り2名の派遣の入社期を確定してM氏に連絡</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 問題点マップ -->
+    <section>
+      <div class="flex items-center gap-2 mb-4">
+        <i data-lucide="alert-triangle" class="w-5 h-5 text-red-500"></i>
+        <h2 class="text-lg font-bold text-gray-800">問題点</h2>
+      </div>
+      <div class="space-y-3">
+
+        <!-- P1: M氏の残業過多 -->
+        <div class="priority-high rounded-xl p-4">
+          <div class="flex items-center gap-2 mb-1">
+            <span class="text-xs font-bold text-red-600 bg-red-100 px-2 py-0.5 rounded-full">🔴 重要度：高｜今すぐ対処</span>
+            <span class="text-xs text-gray-500">#P1 · 発言者：M氏</span>
+          </div>
+          <h3 class="font-bold text-gray-800">M氏の残業過多・差配が1人に属人化</h3>
+          <p class="text-sm text-gray-600 mt-1">2月はM氏1人で全エリアの差配を担当。手配件数が増えるほどM氏の負荷が直線的に増え、このまま拡大路線を続けると破綻する。</p>
+          <details class="mt-3">
+            <summary class="flex items-center gap-2 text-xs text-gray-400 hover:text-gray-600">
+              <i data-lucide="quote" class="w-3 h-3"></i>原文を見る
+              <span class="chevron"><i data-lucide="chevron-down" class="w-3 h-3"></i></span>
+            </summary>
+            <blockquote class="mt-2 pl-3 border-l-2 border-gray-200 text-sm text-gray-500 italic">
+              「ちょっと2月、やっぱり私の残業が多かったというのが問題として認識しておりますので、今T部長にご入力いただいて、まず今日から派遣さん2名出社いただきまして、残り2名も内定しておりますので入社期の確定待ちになります」
+            </blockquote>
+          </details>
+        </div>
+
+        <!-- P2: 手配依頼件数が想定外に少ない → P3が原因 -->
+        <div class="priority-high rounded-xl p-4">
+          <div class="flex items-center gap-2 mb-1">
+            <span class="text-xs font-bold text-red-600 bg-red-100 px-2 py-0.5 rounded-full">🔴 重要度：高｜外部要因</span>
+            <span class="text-xs text-gray-500">#P2 · 発言者：M氏（Y様の分析）</span>
+          </div>
+          <h3 class="font-bold text-gray-800">プロ1の手配依頼件数が想定を大幅に下回っている</h3>
+          <p class="text-sm text-gray-600 mt-1">月間手配依頼が先月1万15件と想定外の少なさ（Y様も想定外とコメント）。弊社への流入が少ないのではなく、プロ1全体への申し込み自体が少ない。</p>
+          <!-- 因果関係の表示 -->
+          <div class="mt-2 flex items-center gap-2 text-xs text-purple-600 bg-purple-50 rounded-lg p-2">
+            <i data-lucide="corner-down-right" class="w-3 h-3"></i>
+            <span>原因は下記 #P3（コールセンターパンク） → Q社の問題のため弊社での直接解決は困難</span>
+          </div>
+          <details class="mt-3">
+            <summary class="flex items-center gap-2 text-xs text-gray-400 hover:text-gray-600">
+              <i data-lucide="quote" class="w-3 h-3"></i>原文を見る
+              <span class="chevron"><i data-lucide="chevron-down" class="w-3 h-3"></i></span>
+            </summary>
+            <blockquote class="mt-2 pl-3 border-l-2 border-gray-200 text-sm text-gray-500 italic">
+              「12月が2,511件でありました。1月に213件入ってきていて、先月は1万15件の手配依頼入ってきたというのが見えています。これは正直かなり想定より少ない件数で、Y様としても想定外の件数だという風な話を聞いております」
+            </blockquote>
+          </details>
+        </div>
+
+        <!-- P3: コールセンターパンク（P2の原因） -->
+        <div class="priority-cause rounded-xl p-4 ml-6">
+          <div class="flex items-center gap-2 mb-1">
+            <span class="text-xs font-bold text-purple-700 bg-purple-100 px-2 py-0.5 rounded-full">↑ P2の根本原因</span>
+            <span class="text-xs text-gray-500">#P3 · 発言者：Y様の分析</span>
+          </div>
+          <h3 class="font-bold text-gray-800">Q社コールセンターのキャパ不足で申し込みを取りこぼしている</h3>
+          <p class="text-sm text-gray-600 mt-1">Web申し込みが普及せず電話申し込みが集中。Q社のコールセンターがパンクしてCallを受けられず、待ちきれた顧客が自力で取り付け手配に流れてしまっている。<strong>弊社が直接解決できない外部要因。</strong></p>
+          <details class="mt-3">
+            <summary class="flex items-center gap-2 text-xs text-gray-400 hover:text-gray-600">
+              <i data-lucide="quote" class="w-3 h-3"></i>原文を見る
+              <span class="chevron"><i data-lucide="chevron-down" class="w-3 h-3"></i></span>
+            </summary>
+            <blockquote class="mt-2 pl-3 border-l-2 border-gray-200 text-sm text-gray-500 italic">
+              「Web申し込みが思いの他お客様にやっていただけない、電話での申し込みがかなり多く、想定より多く、Q社のコールセンターのキャパが足りていないから申し込みが受けられていない。結果待っている間にお客様が自分たちで取り付け手配する方に流れちゃっているのではないかというのが、Y様の分析」
+            </blockquote>
+          </details>
+        </div>
+
+        <!-- P4: エリア偏在 -->
+        <div class="priority-medium rounded-xl p-4">
+          <div class="flex items-center gap-2 mb-1">
+            <span class="text-xs font-bold text-amber-600 bg-amber-100 px-2 py-0.5 rounded-full">🟡 重要度：中｜継続課題</span>
+            <span class="text-xs text-gray-500">#P4 · 発言者：M氏</span>
+          </div>
+          <h3 class="font-bold text-gray-800">東北・中部エリアのシェアが少なく、補完的役割に留まっている</h3>
+          <p class="text-sm text-gray-600 mt-1">全国6社分担の中でS県のみシェア100%。他エリアは他社が断った補填分のみ受注。AT様の作業員登録が増え始めており、拡大のアピールをQ社（Y様・C様）に実施中。</p>
+          <details class="mt-3">
+            <summary class="flex items-center gap-2 text-xs text-gray-400 hover:text-gray-600">
+              <i data-lucide="quote" class="w-3 h-3"></i>原文を見る
+              <span class="chevron"><i data-lucide="chevron-down" class="w-3 h-3"></i></span>
+            </summary>
+            <blockquote class="mt-2 pl-3 border-l-2 border-gray-200 text-sm text-gray-500 italic">
+              「東北中部をメインでもっと欲しいという話をずっとしておりました。そこでAT様がかなり本腰入れて作業員を登録してくれるようになったので、リソースをつたという風なアピールもC様には行っております」
+            </blockquote>
+          </details>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 解決策セクション -->
+    <section>
+      <div class="flex items-center gap-2 mb-4">
+        <i data-lucide="lightbulb" class="w-5 h-5 text-green-500"></i>
+        <h2 class="text-lg font-bold text-gray-800">解決策・対応方針</h2>
+      </div>
+      <div class="space-y-3">
+
+        <!-- S1: 派遣4名採用 -->
+        <div class="bg-white border border-green-200 rounded-xl p-4">
+          <div class="flex items-start gap-3">
+            <div class="w-8 h-8 bg-green-100 rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5">
+              <i data-lucide="user-plus" class="w-4 h-4 text-green-600"></i>
+            </div>
+            <div class="flex-1">
+              <div class="connector">
+                <i data-lucide="corner-down-right" class="w-3 h-3"></i>
+                <span>問題 #P1「M氏の残業過多・属人化」への対応</span>
+              </div>
+              <h3 class="font-bold text-gray-800">派遣スタッフ4名を採用・即時投入（全員土曜対応可）</h3>
+              <p class="text-sm text-gray-600 mt-1">本日より派遣2名が出社。残り2名は内定済みで入社期確定待ち。</p>
+              <span class="badge-success mt-2 inline-block">採用済み・本日から稼働</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- S2: エリア別差配分担 -->
+        <div class="bg-white border border-green-200 rounded-xl p-4">
+          <div class="flex items-start gap-3">
+            <div class="w-8 h-8 bg-green-100 rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5">
+              <i data-lucide="map" class="w-4 h-4 text-green-600"></i>
+            </div>
+            <div class="flex-1">
+              <div class="connector">
+                <i data-lucide="corner-down-right" class="w-3 h-3"></i>
+                <span>問題 #P1「属人化」・#P4「エリア偏在」への対応</span>
+              </div>
+              <h3 class="font-bold text-gray-800">都道府県別に派遣4名＋Nさんでエリア差配を分担</h3>
+              <p class="text-sm text-gray-600 mt-1">2月はM氏1人でやっていた差配を、都道府県別に振り分ける。Nさんにも差配を担当してもらう体制に移行。</p>
+              <span class="badge-inprogress mt-2 inline-block">今月から実施</span>
+            </div>
+          </div>
+          <details class="mt-3 ml-11">
+            <summary class="flex items-center gap-2 text-xs text-gray-400 hover:text-gray-600">
+              <i data-lucide="quote" class="w-3 h-3"></i>原文を見る
+              <span class="chevron"><i data-lucide="chevron-down" class="w-3 h-3"></i></span>
+            </summary>
+            <blockquote class="mt-2 pl-3 border-l-2 border-gray-200 text-sm text-gray-500 italic">
+              「派遣さん4名の差配も都道府県別でエリア差配をしていこうと思っているので、2月は私1人でやっていたところを激ア別に分担してNさんにも差配をしていただこうと考えております」
+            </blockquote>
+          </details>
+        </div>
+
+        <!-- S3: AT様土曜シフト -->
+        <div class="bg-white border border-green-200 rounded-xl p-4">
+          <div class="flex items-start gap-3">
+            <div class="w-8 h-8 bg-green-100 rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5">
+              <i data-lucide="calendar-check" class="w-4 h-4 text-green-600"></i>
+            </div>
+            <div class="flex-1">
+              <div class="connector">
+                <i data-lucide="corner-down-right" class="w-3 h-3"></i>
+                <span>問題 #P4「週末対応遅延」への対応</span>
+              </div>
+              <h3 class="font-bold text-gray-800">AT様が土曜シフトで出社 → 週末リアルタイム差配が可能に</h3>
+              <p class="text-sm text-gray-600 mt-1">土日祝休みだったAT様が土曜シフト対応を合意。週末の差配遅延が解消される見込み。社内の派遣も土曜対応可能なスタッフを選定済み。</p>
+              <span class="badge-success mt-2 inline-block">合意済み・実施中</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- S4: 件数2軸拡大戦略 -->
+        <div class="bg-white border border-blue-200 rounded-xl p-4">
+          <div class="flex items-start gap-3">
+            <div class="w-8 h-8 bg-blue-100 rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5">
+              <i data-lucide="trending-up" class="w-4 h-4 text-blue-600"></i>
+            </div>
+            <div class="flex-1">
+              <div class="connector">
+                <i data-lucide="corner-down-right" class="w-3 h-3"></i>
+                <span>問題 #P2「手配件数が少ない」への対応方針（外部要因のため間接対応）</span>
+              </div>
+              <h3 class="font-bold text-gray-800">「全体の母数を増やす」×「弊社シェア15〜20%拡大」の2軸アプローチ</h3>
+              <p class="text-sm text-gray-600 mt-1">Q社のコールセンター問題は外部要因のため直接解決は困難。①全体手配依頼を2〜3万件に拡大（Q社側の課題）、②その中での弊社比率を15〜20%引き上げる（弊社が動ける部分）、の両輪で進める。</p>
+              <div class="mt-2 text-xs text-amber-700 bg-amber-50 rounded-lg p-2 flex items-start gap-1">
+                <i data-lucide="alert-circle" class="w-3 h-3 mt-0.5 flex-shrink-0"></i>
+                <span>①はQ社への働きかけが必要。具体的なアクションは会議内では未決定。→ アクションリスト参照</span>
+              </div>
+              <span class="badge-inprogress mt-2 inline-block">方針合意・継続検討</span>
+            </div>
+          </div>
+          <details class="mt-3 ml-11">
+            <summary class="flex items-center gap-2 text-xs text-gray-400 hover:text-gray-600">
+              <i data-lucide="quote" class="w-3 h-3"></i>原文を見る
+              <span class="chevron"><i data-lucide="chevron-down" class="w-3 h-3"></i></span>
+            </summary>
+            <blockquote class="mt-2 pl-3 border-l-2 border-gray-200 text-sm text-gray-500 italic">
+              「全体の1万台が分母が2万、3万になってくれればうちの比率も増えるし、うちも同じ全体の1万台としても15%、20%増やすって両方ちょっと合わせでやっていくっていうのが一番近道かなっていう感じです」
+            </blockquote>
+          </details>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- アクションリスト -->
+    <section>
+      <div class="flex items-center gap-2 mb-4">
+        <i data-lucide="list-checks" class="w-5 h-5 text-purple-500"></i>
+        <h2 class="text-lg font-bold text-gray-800">次のアクション</h2>
+      </div>
+      <div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
+        <table class="w-full text-sm">
+          <thead class="bg-gray-50 border-b border-gray-200">
+            <tr>
+              <th class="px-4 py-3 text-left text-gray-600 font-medium w-28">担当</th>
+              <th class="px-4 py-3 text-left text-gray-600 font-medium">やること</th>
+              <th class="px-4 py-3 text-left text-gray-600 font-medium w-24">期日</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-gray-100">
+            <tr class="hover:bg-gray-50">
+              <td class="px-4 py-3 font-medium text-gray-800">M氏</td>
+              <td class="px-4 py-3 text-gray-700">派遣2名の業務指示書（ワフ）を作成・共有</td>
+              <td class="px-4 py-3">
+                <span class="text-xs font-medium px-2 py-1 rounded-full bg-red-100 text-red-700">本日中</span>
+              </td>
+            </tr>
+            <tr class="hover:bg-red-50 bg-red-50">
+              <td class="px-4 py-3 font-medium text-gray-800">
+                T部長<br><span class="text-xs text-red-500 font-normal">⚠ 要確認</span>
+              </td>
+              <td class="px-4 py-3 text-gray-700">残り派遣2名の入社期を確定してM氏に連絡</td>
+              <td class="px-4 py-3">
+                <span class="text-xs font-medium px-2 py-1 rounded-full bg-red-200 text-red-800">⚠ 期日未定</span>
+              </td>
+            </tr>
+            <tr class="hover:bg-gray-50">
+              <td class="px-4 py-3 font-medium text-gray-800">M氏・Nさん</td>
+              <td class="px-4 py-3 text-gray-700">エリア別差配分担を開始（派遣4名＋Nさん体制に移行）</td>
+              <td class="px-4 py-3">
+                <span class="text-xs font-medium px-2 py-1 rounded-full bg-purple-100 text-purple-700">今月中</span>
+              </td>
+            </tr>
+            <tr class="hover:bg-amber-50 bg-amber-50">
+              <td class="px-4 py-3 font-medium text-gray-800">
+                未定<br><span class="text-xs text-amber-600 font-normal">⚠ 誰がやる？</span>
+              </td>
+              <td class="px-4 py-3 text-gray-700">Q社へのコールセンターCapacity改善働きかけ・またはWebフォーム促進策の検討（2軸戦略の①に対応）</td>
+              <td class="px-4 py-3">
+                <span class="text-xs font-medium px-2 py-1 rounded-full bg-amber-100 text-amber-800">⚠ 未決定</span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 未解決・要確認 -->
+    <section>
+      <div class="flex items-center gap-2 mb-4">
+        <i data-lucide="help-circle" class="w-5 h-5 text-gray-400"></i>
+        <h2 class="text-lg font-bold text-gray-800">未解決・要確認</h2>
+      </div>
+      <div class="bg-gray-50 border border-dashed border-gray-300 rounded-xl p-4 space-y-3">
+        <div class="flex items-start gap-2 text-sm text-gray-600">
+          <i data-lucide="circle-dot" class="w-4 h-4 mt-0.5 text-gray-400 flex-shrink-0"></i>
+          <div>
+            <span class="font-medium">シガーソケット取り付けへの顧客抵抗</span>：知識のある顧客が嫌がるという問題が言及されたが、対応策の議論なし。Q社へ取り付け方法変更を打診するか検討が必要。
+          </div>
+        </div>
+        <div class="flex items-start gap-2 text-sm text-gray-600">
+          <i data-lucide="circle-dot" class="w-4 h-4 mt-0.5 text-gray-400 flex-shrink-0"></i>
+          <div>
+            <span class="font-medium">クレーム手直し案件の受注方針</span>：他社作業のクレーム対応（ダッシュ交換・ピラー損傷）を関係強化目的で受ける話が出た。利益度外視での受注ルールや上限を決めておく必要があるか。
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- フッター -->
+  <footer class="max-w-4xl mx-auto px-4 py-8 text-center text-xs text-gray-400">
+    図解生成日時: 2026-03-24 · 元データ: 文字起こしデータ_sample.rtf
+  </footer>
+
+  <script>lucide.createIcons();</script>
+</body>
+</html>
